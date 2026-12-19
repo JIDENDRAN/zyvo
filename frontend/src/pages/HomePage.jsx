@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, CalendarHeart, Crown, Lock, Sparkles } from 'lucide-react';
 import { HeroSection } from '../components/HeroSection';
 
 const ADORN_HIGHLIGHTS = [
@@ -9,6 +9,9 @@ const ADORN_HIGHLIGHTS = [
   { id: 'earrings', name: 'Earrings', image: '/images/earrings.jpg', note: 'Jhumkas & Chandbalis' },
   { id: 'bridal-rental-sets', name: 'Bridal Rental Sets', image: '/images/bridal-rental.jpg', note: 'Complete Wedding Suites' }
 ];
+
+const formatINR = (amount) =>
+  new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(amount);
 
 export function HomePage({ allProducts, onAddToBag, onOpenRentalModal }) {
   const featured = allProducts.filter((p) => p.featured).slice(0, 3);
@@ -21,9 +24,9 @@ export function HomePage({ allProducts, onAddToBag, onOpenRentalModal }) {
         <div className="container">
           <div className="section-header">
             <span className="section-kicker">Explore ZYVO Adorn</span>
-            <h2 className="section-title">Curated Categories</h2>
+            <h2 className="section-title">Curated Collections</h2>
             <p className="section-subtitle">
-              Discover each signature collection or compose your own bespoke bridal suite.
+              Crafted to make every moment special — step into each signature category or build your own bridal suite.
             </p>
           </div>
 
@@ -39,11 +42,46 @@ export function HomePage({ allProducts, onAddToBag, onOpenRentalModal }) {
             ))}
             <Link to="/my-bridal-set" className="category-tile category-tile-special">
               <div className="category-tile-special-inner">
-                <Sparkles size={26} color="#F3BF4C" />
+                <Sparkles size={28} color="#F3BF4C" />
                 <h3>My Bridal Set</h3>
                 <p>Mix &amp; match your own suite with 10% set privilege.</p>
                 <span className="tile-cta">Open Builder <ArrowRight size={14} /></span>
               </div>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section experience-band">
+        <div className="container">
+          <div className="section-header" style={{ marginBottom: 38 }}>
+            <span className="section-kicker" style={{ color: 'var(--zyvo-gold)' }}>The ZYVO Experience</span>
+            <h2 className="section-title" style={{ color: '#fff' }}>Three Ways to Adorn Your Day</h2>
+          </div>
+
+          <div className="experience-grid">
+            <Link to="/adorn" className="experience-card">
+              <div className="exp-icon"><Crown size={22} /></div>
+              <span className="exp-num">01</span>
+              <h3>Heirloom Adorn</h3>
+              <p>Own timeless kundan chokers, temple haarams, jadau bangles, and pearl jhumkas.</p>
+              <span className="exp-link">Shop Collection <ArrowRight size={14} /></span>
+            </Link>
+
+            <Link to="/my-bridal-set" className="experience-card">
+              <div className="exp-icon"><Sparkles size={22} /></div>
+              <span className="exp-num">02</span>
+              <h3>My Bridal Set Studio</h3>
+              <p>Compose your custom 4-piece bridal look and unlock a 10% set privilege automatically.</p>
+              <span className="exp-link">Build Your Set <ArrowRight size={14} /></span>
+            </Link>
+
+            <Link to="/adorn/bridal-rental-sets" className="experience-card">
+              <div className="exp-icon"><CalendarHeart size={22} /></div>
+              <span className="exp-num">03</span>
+              <h3>Bridal Rental Concierge</h3>
+              <p>Reserve grand 5- and 6-piece royal bridal suites for your wedding dates with studio trials.</p>
+              <span className="exp-link">Explore Rentals <ArrowRight size={14} /></span>
             </Link>
           </div>
         </div>
@@ -68,6 +106,12 @@ export function HomePage({ allProducts, onAddToBag, onOpenRentalModal }) {
                     <div className="product-cat">{item.category.replace(/-/g, ' ')}</div>
                     <h3 className="product-name">{item.name}</h3>
                     <p className="product-desc">{item.description}</p>
+                    <div className="product-pricing">
+                      <span className="price-buy">{formatINR(item.price)}</span>
+                      {item.isRentable && (
+                        <span className="price-rent">Rent {formatINR(item.rentalPricePerDay)}/day</span>
+                      )}
+                    </div>
                     <div className="product-actions">
                       <button
                         type="button"
@@ -97,6 +141,25 @@ export function HomePage({ allProducts, onAddToBag, onOpenRentalModal }) {
           </div>
         </section>
       )}
+
+      <section className="section">
+        <div className="container">
+          <div className="attire-teaser-banner">
+            <div>
+              <span className="attire-pill-inline">
+                <Lock size={12} /> Attire • Not Opened Yet
+              </span>
+              <h2>ZYVO Attire is Arriving Soon</h2>
+              <p>
+                Heritage Banarasi weaves and bridal ensembles crafted to pair with your ZYVO jewellery.
+              </p>
+            </div>
+            <Link to="/attire" className="btn-gold">
+              Join Early Access <ArrowRight size={16} />
+            </Link>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
