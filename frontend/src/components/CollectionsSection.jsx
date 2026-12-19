@@ -64,9 +64,11 @@ export function CollectionsSection({
         </div>
 
         {loading ? (
-          <p style={{ textAlign: 'center', color: 'var(--zyvo-purple)', padding: '40px 0' }}>
-            Curating ZYVO pieces...
-          </p>
+          <div className="product-grid" aria-label="Loading jewellery">
+            {[0, 1, 2, 3, 4, 5].map((n) => (
+              <div key={n} className="skeleton-card" aria-hidden="true" />
+            ))}
+          </div>
         ) : products.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '48px 20px', background: '#fff', borderRadius: '20px', border: '1px solid var(--zyvo-border)' }}>
             <p style={{ fontWeight: 600, marginBottom: 8 }}>No pieces matched your filter.</p>

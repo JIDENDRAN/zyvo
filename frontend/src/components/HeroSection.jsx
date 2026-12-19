@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Diamond, Flower2, Heart, ShieldCheck, Sparkles } from 'lucide-react';
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
+import { ArrowRight, ChevronDown, Diamond, Flower2, Heart, ShieldCheck, Sparkles } from 'lucide-react';
+import { AnimatedCounter, MagneticWrap } from './MotionPrimitives';
 
 const HERO_SLIDES = [
   {
@@ -31,18 +33,26 @@ const HERO_SLIDES = [
 
 export function HeroSection() {
   const [slideIdx, setSlideIdx] = useState(0);
+  const heroRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start']
+  });
+  const visualY = useTransform(scrollYProgress, [0, 1], [0, 56]);
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, 24]);
 
   useEffect(() => {
     const timer = setInterval(() => {
       setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 3600);
+    }, 3800);
     return () => clearInterval(timer);
   }, []);
 
   const current = HERO_SLIDES[slideIdx];
 
   return (
-    <section id="home" className="hero-section hero-royal hero-animated">
+    <section ref={heroRef} id="home" className="hero-section hero-royal hero-animated">
+      <div className="hero-mesh-bg" aria-hidden="true" />
       <div className="hero-ambient-orb hero-orb-1" aria-hidden="true" />
       <div className="hero-ambient-orb hero-orb-2" aria-hidden="true" />
       <div className="hero-sparkle-field" aria-hidden="true">
@@ -54,7 +64,7 @@ export function HeroSection() {
       </div>
 
       <div className="container hero-grid">
-        <div className="hero-copy-stagger">
+        <motion.div className="hero-copy-stagger" style={{ y: copyY }}>
           <div className="hero-eyebrow hero-eyebrow-dark">
             <span className="live-dot" />
             ZYVO Atelier • Live Bridal Showcase
@@ -70,41 +80,51 @@ export function HeroSection() {
             timeless tradition. Explore Adorn heirlooms, reserve Bridal Rental Sets, or
             curate your own My Bridal Set.
           </p>
+
           <div className="hero-cta-row">
-            <Link to="/adorn" className="btn-gold">
-              Explore Adorn <ArrowRight size={17} />
-            </Link>
-            <Link to="/my-bridal-set" className="btn-outline-light">
-              <Sparkles size={15} color="#F3BF4C" /> Build My Bridal Set
-            </Link>
+            <MagneticWrap>
+              <Link to="/adorn" className="btn-gold">
+                Explore Adorn <ArrowRight size={17} />
+              </Link>
+            </MagneticWrap>
+            <MagneticWrap>
+              <Link to="/my-bridal-set" className="btn-outline-light">
+                <Sparkles size={15} color="#F3BF4C" /> Build My Bridal Set
+              </Link>
+            </MagneticWrap>
           </div>
 
           <div className="hero-mini-stats hero-mini-stats-dark">
             <div>
-              <strong>5+</strong>
+              <strong><AnimatedCounter target={5} suffix="+" /></strong>
               <span>Adorn Categories</span>
             </div>
             <div>
-              <strong>10% Off</strong>
-              <span>My Bridal Set</span>
+              <strong><AnimatedCounter target={10} suffix="%" /></strong>
+              <span>My Bridal Set Privilege</span>
             </div>
             <div>
-              <strong>Buy &amp; Rent</strong>
-              <span>Bridal Suites</span>
+              <strong><AnimatedCounter target={500} suffix="+" /></strong>
+              <span>Bridal Stories Styled</span>
             </div>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="hero-visual-wrap">
+        <motion.div className="hero-visual-wrap" style={{ y: visualY }}>
           <div className="hero-orbit-ring" aria-hidden="true" />
           <Link to={current.to} className="hero-halo hero-float" style={{ display: 'block' }}>
             <div className="hero-halo-inner">
-              <img
-                key={current.image}
-                src={current.image}
-                alt={current.title}
-                className="hero-slide-img"
-              />
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={current.image}
+                  src={current.image}
+                  alt={current.title}
+                  initial={{ opacity: 0, scale: 1.05 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                />
+              </AnimatePresence>
             </div>
           </Link>
 
@@ -126,8 +146,13 @@ export function HeroSection() {
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
+
+      <a href="#curated-bento" className="scroll-indicator" aria-label="Scroll to collections">
+        <span>Scroll to Explore</span>
+        <ChevronDown size={16} />
+      </a>
 
       <div className="trust-strip trust-strip-dark">
         <div className="container trust-grid">
