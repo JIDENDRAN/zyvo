@@ -1,52 +1,35 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import { Header } from './components/Header';
-import { HeroSection } from './components/HeroSection';
-import { CollectionsSection } from './components/CollectionsSection';
-import { MyBridalSetBuilder } from './components/MyBridalSetBuilder';
-import { AttireComingSoon } from './components/AttireComingSoon';
-import { AboutAndContact } from './components/AboutAndContact';
 import { BagDrawer, RentalBookingModal } from './components/Modals';
+import { HomePage } from './pages/HomePage';
+import { AdornPage } from './pages/AdornPage';
+import { MyBridalSetPage } from './pages/MyBridalSetPage';
+import { AttirePage } from './pages/AttirePage';
+import { AboutPage } from './pages/AboutPage';
+import { ContactPage } from './pages/ContactPage';
+import { AdminPortalPage } from './pages/AdminPortalPage';
 import { zyvoApi } from './services/api';
 
 export default function App() {
   const [allProducts, setAllProducts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [activeCategory, setActiveCategory] = useState('all');
-  const [searchTerm, setSearchTerm] = useState('');
   const [bag, setBag] = useState([]);
   const [bagOpen, setBagOpen] = useState(false);
   const [rentalProduct, setRentalProduct] = useState(null);
-  const searchInputRef = useRef(null);
 
-  useEffect(() => {
-    let active = true;
+  const loadProducts = useCallback(() => {
+    setLoading(true);
     zyvoApi
       .getProducts()
-      .then((data) => {
-        if (active) setAllProducts(data.items || []);
-      })
+      .then((data) => setAllProducts(data.items || []))
       .catch((err) => console.error('Failed to load ZYVO catalogue:', err))
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => {
-      active = false;
-    };
+      .finally(() => setLoading(false));
   }, []);
 
-  const filteredProducts = useMemo(() => {
-    return allProducts.filter((item) => {
-      const matchesCat = activeCategory === 'all' || item.category === activeCategory;
-      const q = searchTerm.trim().toLowerCase();
-      const matchesSearch =
-        !q ||
-        item.name.toLowerCase().includes(q) ||
-        item.category.toLowerCase().includes(q) ||
-        item.description.toLowerCase().includes(q) ||
-        item.tags?.some((t) => t.toLowerCase().includes(q));
-      return matchesCat && matchesSearch;
-    });
-  }, [allProducts, activeCategory, searchTerm]);
+  useEffect(() => {
+    loadProducts();
+  }, [loadProducts]);
 
   const handleAddToBag = (product, mode = 'buy') => {
     setBag((prev) => {
@@ -65,42 +48,52 @@ export default function App() {
     setBag((prev) => prev.filter((i) => i.product.id !== productId));
   };
 
-  const handleFocusSearch = () => {
-    const el = document.getElementById('adorn');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-    setTimeout(() => searchInputRef.current?.focus(), 350);
-  };
-
   const bagCount = bag.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <>
-      <Header
-        bagCount={bagCount}
-        onOpenBag={() => setBagOpen(true)}
-        onFocusSearch={handleFocusSearch}
-      />
+    <BrowserRouter>
+      <Header bagCount={bagCount} onOpenBag={() => setBagOpen(true)} />
 
       <main>
-        <HeroSection />
-
-        <CollectionsSection
-          products={filteredProducts}
-          loading={loading}
-          activeCategory={activeCategory}
-          onSelectCategory={setActiveCategory}
-          searchTerm={searchTerm}
-          onSearchChange={setSearchTerm}
-          searchInputRef={searchInputRef}
-          onAddToBag={handleAddToBag}
-          onOpenRentalModal={setRentalProduct}
-        />
-
-        <MyBridalSetBuilder allProducts={allProducts} />
-
-        <AttireComingSoon />
-
-        <AboutAndContact />
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <HomePage
+                allProducts={allProducts}
+                onAddToBag={handleAddToBag}
+                onOpenRentalModal={setRentalProduct}
+              />
+            }
+          />
+          <Route
+            path="/adorn"
+            element={
+              <AdornPage
+                allProducts={allProducts}
+                loading={loading}
+                onAddToBag={handleAddToBag}
+                onOpenRentalModal={setRentalProduct}
+              />
+            }
+          />
+          <Route
+            path="/adorn/:category"
+            element={
+              <AdornPage
+                allProducts={allProducts}
+                loading={loading}
+                onAddToBag={handleAddToBag}
+                onOpenRentalModal={setRentalProduct}
+              />
+            }
+          />
+          <Route path="/my-bridal-set" element={<MyBridalSetPage allProducts={allProducts} />} />
+          <Route path="/attire" element={<AttirePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/admin" element={<AdminPortalPage onCatalogueChanged={loadProducts} />} />
+        </Routes>
       </main>
 
       <footer className="zyvo-footer">
@@ -117,17 +110,17 @@ export default function App() {
             <div style={{ display: 'flex', gap: 36, flexWrap: 'wrap', fontSize: '0.9rem' }}>
               <div>
                 <div style={{ color: '#fff', fontWeight: 700, marginBottom: 8 }}>Adorn</div>
-                <div><a href="#adorn" onClick={() => setActiveCategory('neckpiece')}>Neckpiece</a></div>
-                <div><a href="#adorn" onClick={() => setActiveCategory('haaram')}>Haaram</a></div>
-                <div><a href="#adorn" onClick={() => setActiveCategory('bangles')}>Bangles</a></div>
-                <div><a href="#adorn" onClick={() => setActiveCategory('earrings')}>Earrings</a></div>
+                <div><Link to="/adorn/neckpiece">Neckpiece</Link></div>
+                <div><Link to="/adorn/haaram">Haaram</Link></div>
+                <div><Link to="/adorn/bangles">Bangles</Link></div>
+                <div><Link to="/adorn/earrings">Earrings</Link></div>
               </div>
               <div>
-                <div style={{ color: '#fff', fontWeight: 700, marginBottom: 8 }}>Bridal &amp; Beyond</div>
-                <div><a href="#adorn" onClick={() => setActiveCategory('bridal-rental-sets')}>Bridal Rental Sets</a></div>
-                <div><a href="#my-bridal-set">My Bridal Set</a></div>
-                <div><a href="#attire">Attire (Coming Soon)</a></div>
-                <div><a href="#contact">Private Consultation</a></div>
+                <div style={{ color: '#fff', fontWeight: 700, marginBottom: 8 }}>Bridal &amp; Studio</div>
+                <div><Link to="/adorn/bridal-rental-sets">Bridal Rental Sets</Link></div>
+                <div><Link to="/my-bridal-set">My Bridal Set</Link></div>
+                <div><Link to="/attire">Attire (Coming Soon)</Link></div>
+                <div><Link to="/admin">Admin Portal</Link></div>
               </div>
             </div>
           </div>
@@ -138,11 +131,7 @@ export default function App() {
         </div>
       </footer>
 
-      <RentalBookingModal
-        product={rentalProduct}
-        onClose={() => setRentalProduct(null)}
-      />
-
+      <RentalBookingModal product={rentalProduct} onClose={() => setRentalProduct(null)} />
       <BagDrawer
         open={bagOpen}
         items={bag}
@@ -150,6 +139,6 @@ export default function App() {
         onRemove={handleRemoveFromBag}
         onClear={() => setBag([])}
       />
-    </>
+    </BrowserRouter>
   );
 }

@@ -281,4 +281,146 @@ router.post('/orders', (req, res) => {
   });
 });
 
+// ---------------- ADMIN PORTAL API ----------------
+const ADMIN_PASSCODE = process.env.ADMIN_PASSCODE || 'ZYVO2026';
+
+function requireAdmin(req, res, next) {
+  const provided = req.headers['x-admin-passcode'];
+  if (!provided || provided !== ADMIN_PASSCODE) {
+    return res.status(401).json({ error: 'Invalid or missing admin passcode.' });
+  }
+  next();
+}
+
+router.post('/admin/login', (req, res) => {
+  const { passcode } = req.body || {};
+  if (!passcode || passcode !== ADMIN_PASSCODE) {
+    return res.status(401).json({ error: 'Incorrect admin passcode.' });
+  }
+  res.json({ ok: true, message: 'Welcome to ZYVO Admin Portal.' });
+});
+
+router.get('/admin/overview', requireAdmin, (_req, res) => {
+  const db = readDb();
+  res.json({
+    stats: {
+      products: db.products.length,
+      bookings: db.bookings.length,
+      customSets: db.customSets.length,
+      orders: db.orders.length,
+      waitlist: db.waitlist.length,
+      inquiries: db.inquiries.length
+    },
+    products: db.products,
+    bookings: db.bookings,
+    customSets: db.customSets,
+    orders: db.orders,
+    waitlist: db.waitlist,
+    inquiries: db.inquiries
+  });
+});
+
+router.post('/admin/products', requireAdmin, (req, res) => {
+  const {
+    name,
+    category,
+    price,
+    rentalPricePerDay,
+    material,
+    finish,
+    weight,
+    description,
+    image,
+    tags,
+    featured = false,
+    inStock = true
+  } = req.body || {};
+
+  if (!name || !category || !price) {
+    return res.status(400).json({ error: 'name, category, and price are required.' });
+  }
+
+  const db = readDb();
+  const defaultImages = {
+    neckpiece: '/images/neckpiece.jpg',
+    haaram: '/images/haaram.jpg',
+    bangles: '/images/bangles.jpg',
+    earrings: '/images/earrings.jpg',
+    'bridal-rental-sets': '/images/bridal-rental.jpg'
+  };
+
+  const newProduct = {
+    id: `${category.slice(0, 2)}-${crypto.randomUUID().slice(0, 4)}`,
+    name: String(name).trim(),
+    category,
+    division: 'adorn',
+    price: Number(price),
+    rentalPricePerDay: Number(rentalPricePerDay) || Math.round(Number(price) * 0.12),
+    isRentable: true,
+    material: material || '22K Gold-Plated Heritage Alloy',
+    finish: finish || 'Antique Gold',
+    weight: weight || '85g',
+    description: description || 'Thoughtfully curated ZYVO piece crafted for special moments.',
+    image: image || defaultImages[category] || '/images/hero-jewellery.jpg',
+    featured: Boolean(featured),
+    inStock: Boolean(inStock),
+    tags: Array.isArray(tags)
+      ? tags
+      : typeof tags === 'string' && tags.trim()
+        ? tags.split(',').map((t) => t.trim()).filter(Boolean)
+        : ['Curated']
+  };
+
+  db.products.unshift(newProduct);
+  writeDb(db);
+  res.status(201).json({ message: 'Jewellery piece added to catalogue.', product: newProduct });
+});
+
+router.patch('/admin/products/:id', requireAdmin, (req, res) => {
+  const db = readDb();
+  const idx = db.products.findIndex((p) => p.id === req.params.id);
+  if (idx === -1) return res.status(404).json({ error: 'Product not found.' });
+
+  const allowed = ['name', 'price', 'rentalPricePerDay', 'featured', 'inStock', 'finish', 'description'];
+  for (const key of allowed) {
+    if (req.body[key] !== undefined) {
+      db.products[idx][key] =
+        key === 'price' || key === 'rentalPricePerDay' ? Number(req.body[key]) : req.body[key];
+    }
+  }
+  writeDb(db);
+  res.json({ message: 'Product updated.', product: db.products[idx] });
+});
+
+router.delete('/admin/products/:id', requireAdmin, (req, res) => {
+  const db = readDb();
+  const before = db.products.length;
+  db.products = db.products.filter((p) => p.id !== req.params.id);
+  if (db.products.length === before) return res.status(404).json({ error: 'Product not found.' });
+  writeDb(db);
+  res.json({ message: 'Product removed from catalogue.' });
+});
+
+function updateRecordStatus(collectionKey, id, status, res) {
+  if (!status) return res.status(400).json({ error: 'status is required.' });
+  const db = readDb();
+  const item = db[collectionKey]?.find((entry) => entry.id === id);
+  if (!item) return res.status(404).json({ error: 'Record not found.' });
+  item.status = String(status);
+  writeDb(db);
+  res.json({ message: 'Status updated.', item });
+}
+
+router.patch('/admin/bookings/:id', requireAdmin, (req, res) =>
+  updateRecordStatus('bookings', req.params.id, req.body?.status, res)
+);
+
+router.patch('/admin/orders/:id', requireAdmin, (req, res) =>
+  updateRecordStatus('orders', req.params.id, req.body?.status, res)
+);
+
+router.patch('/admin/custom-sets/:id', requireAdmin, (req, res) =>
+  updateRecordStatus('customSets', req.params.id, req.body?.status, res)
+);
+
 export default router;

@@ -34,5 +34,32 @@ export const zyvoApi = {
   sendInquiry: (payload) =>
     request('/inquiries', { method: 'POST', body: JSON.stringify(payload) }),
   placeOrder: (payload) =>
-    request('/orders', { method: 'POST', body: JSON.stringify(payload) })
+    request('/orders', { method: 'POST', body: JSON.stringify(payload) }),
+  adminLogin: (passcode) =>
+    request('/admin/login', { method: 'POST', body: JSON.stringify({ passcode }) }),
+  adminOverview: (passcode) =>
+    request('/admin/overview', { headers: { 'x-admin-passcode': passcode } }),
+  adminCreateProduct: (passcode, payload) =>
+    request('/admin/products', {
+      method: 'POST',
+      headers: { 'x-admin-passcode': passcode },
+      body: JSON.stringify(payload)
+    }),
+  adminUpdateProduct: (passcode, id, payload) =>
+    request(`/admin/products/${id}`, {
+      method: 'PATCH',
+      headers: { 'x-admin-passcode': passcode },
+      body: JSON.stringify(payload)
+    }),
+  adminDeleteProduct: (passcode, id) =>
+    request(`/admin/products/${id}`, {
+      method: 'DELETE',
+      headers: { 'x-admin-passcode': passcode }
+    }),
+  adminUpdateStatus: (passcode, resource, id, status) =>
+    request(`/admin/${resource}/${id}`, {
+      method: 'PATCH',
+      headers: { 'x-admin-passcode': passcode },
+      body: JSON.stringify({ status })
+    })
 };

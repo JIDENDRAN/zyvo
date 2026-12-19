@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { ArrowRight, Diamond, Flower2, Heart, ShieldCheck, Sparkles } from 'lucide-react';
 
 export function HeroSection() {
@@ -19,12 +20,12 @@ export function HeroSection() {
             elegance, curated to make every moment feel unforgettable.
           </p>
           <div className="hero-cta-row">
-            <a href="#adorn" className="btn-primary">
+            <Link to="/adorn" className="btn-primary">
               Discover More <ArrowRight size={17} />
-            </a>
-            <a href="#my-bridal-set" className="btn-outline">
+            </Link>
+            <Link to="/my-bridal-set" className="btn-outline">
               Curate My Bridal Set
-            </a>
+            </Link>
           </div>
         </div>
 

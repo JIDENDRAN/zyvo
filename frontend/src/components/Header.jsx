@@ -1,10 +1,13 @@
-import { Search, ShoppingBag, Sparkles } from 'lucide-react';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Search, Shield, ShoppingBag, Sparkles } from 'lucide-react';
 
-export function Header({ bagCount, onOpenBag, onFocusSearch }) {
+export function Header({ bagCount, onOpenBag }) {
+  const navigate = useNavigate();
+
   return (
     <header className="zyvo-header">
       <div className="container zyvo-header-inner">
-        <a href="#home" className="brand-lockup">
+        <Link to="/" className="brand-lockup">
           <div className="brand-logo-frame">
             <img src="/images/zyvo-logo.jpg" alt="ZYVO Monogram" />
           </div>
@@ -12,28 +15,31 @@ export function Header({ bagCount, onOpenBag, onFocusSearch }) {
             <div className="brand-title">ZYVO</div>
             <div className="brand-tagline">Where Elegance Meets Tradition.</div>
           </div>
-        </a>
+        </Link>
 
         <nav className="nav-links" aria-label="Primary Navigation">
-          <a href="#home" className="nav-link">Home</a>
-          <a href="#adorn" className="nav-link">
+          <NavLink to="/" end className="nav-link">Home</NavLink>
+          <NavLink to="/adorn" className="nav-link">
             <Sparkles size={14} color="#6B587C" /> Adorn
-          </a>
-          <a href="#my-bridal-set" className="nav-link">My Bridal Set</a>
-          <a href="#attire" className="nav-link">
+          </NavLink>
+          <NavLink to="/my-bridal-set" className="nav-link">My Bridal Set</NavLink>
+          <NavLink to="/attire" className="nav-link">
             Attire <span className="soon-pill">Soon</span>
-          </a>
-          <a href="#about" className="nav-link">About</a>
-          <a href="#contact" className="nav-link">Contact</a>
+          </NavLink>
+          <NavLink to="/about" className="nav-link">About</NavLink>
+          <NavLink to="/contact" className="nav-link">Contact</NavLink>
+          <NavLink to="/admin" className="nav-link">
+            <Shield size={14} color="#6B587C" /> Admin
+          </NavLink>
         </nav>
 
         <div className="header-actions">
           <button
             type="button"
             className="icon-btn"
-            aria-label="Search collections"
-            onClick={onFocusSearch}
-            title="Search Jewellery"
+            aria-label="Browse Adorn collections"
+            onClick={() => navigate('/adorn')}
+            title="Browse Adorn Jewellery"
           >
             <Search size={18} />
           </button>
