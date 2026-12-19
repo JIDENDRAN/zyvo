@@ -1,9 +1,48 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Diamond, Flower2, Heart, ShieldCheck, Sparkles } from 'lucide-react';
 
+const HERO_SLIDES = [
+  {
+    title: 'The Maharani Bridal Suite',
+    subtitle: 'Complete 6-Piece Wedding Rental & Purchase',
+    image: '/images/hero-jewellery.jpg',
+    to: '/adorn/bridal-rental-sets'
+  },
+  {
+    title: 'Rajwada Ruby Kundan Choker',
+    subtitle: 'Hand-Cut Kemp & Freshwater Pearls',
+    image: '/images/neckpiece.jpg',
+    to: '/adorn/neckpiece'
+  },
+  {
+    title: 'Mahalakshmi Temple Haaram',
+    subtitle: 'Sacred Heritage Motifs in 24K Micron Gold',
+    image: '/images/haaram.jpg',
+    to: '/adorn/haaram'
+  },
+  {
+    title: 'Padmini Jadau Polki Kadas',
+    subtitle: 'Sculpted Bridal Bangles & Stacks',
+    image: '/images/bangles.jpg',
+    to: '/adorn/bangles'
+  }
+];
+
 export function HeroSection() {
+  const [slideIdx, setSlideIdx] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 3600);
+    return () => clearInterval(timer);
+  }, []);
+
+  const current = HERO_SLIDES[slideIdx];
+
   return (
-    <section id="home" className="hero-section hero-animated">
+    <section id="home" className="hero-section hero-royal hero-animated">
       <div className="hero-ambient-orb hero-orb-1" aria-hidden="true" />
       <div className="hero-ambient-orb hero-orb-2" aria-hidden="true" />
       <div className="hero-sparkle-field" aria-hidden="true">
@@ -16,36 +55,38 @@ export function HeroSection() {
 
       <div className="container hero-grid">
         <div className="hero-copy-stagger">
-          <div className="hero-eyebrow">
+          <div className="hero-eyebrow hero-eyebrow-dark">
             <span className="live-dot" />
-            Introducing ZYVO • Adorn Atelier Open
+            ZYVO Atelier • Live Bridal Showcase
           </div>
-          <h1 className="hero-title">
-            Elegance in <span className="gold-shimmer-text">Every Detail</span>
+          <h1 className="hero-title" style={{ color: '#fff' }}>
+            Elegance in <span className="gold-shimmer-royal">Every Detail</span>
           </h1>
-          <p className="hero-subtitle">Tradition in Every Touch.</p>
-          <p className="hero-desc">
-            At ZYVO, we believe every piece of jewellery tells a story — a story of grace,
-            beauty, and timeless tradition. Inspired by heritage craftsmanship and modern
-            elegance, curated to make every moment feel unforgettable.
+          <p className="hero-subtitle" style={{ color: 'var(--zyvo-gold)' }}>
+            Tradition in Every Touch.
+          </p>
+          <p className="hero-desc" style={{ color: 'rgba(255,255,255,0.82)' }}>
+            At ZYVO, every piece of jewellery tells a story — a story of grace, beauty, and
+            timeless tradition. Explore Adorn heirlooms, reserve Bridal Rental Sets, or
+            curate your own My Bridal Set.
           </p>
           <div className="hero-cta-row">
-            <Link to="/adorn" className="btn-primary btn-glow">
-              Discover More <ArrowRight size={17} />
+            <Link to="/adorn" className="btn-gold">
+              Explore Adorn <ArrowRight size={17} />
             </Link>
-            <Link to="/my-bridal-set" className="btn-outline">
-              <Sparkles size={15} color="#D99F26" /> Curate My Bridal Set
+            <Link to="/my-bridal-set" className="btn-outline-light">
+              <Sparkles size={15} color="#F3BF4C" /> Build My Bridal Set
             </Link>
           </div>
 
-          <div className="hero-mini-stats">
+          <div className="hero-mini-stats hero-mini-stats-dark">
             <div>
               <strong>5+</strong>
-              <span>Adorn Collections</span>
+              <span>Adorn Categories</span>
             </div>
             <div>
-              <strong>10%</strong>
-              <span>Custom Set Privilege</span>
+              <strong>10% Off</strong>
+              <span>My Bridal Set</span>
             </div>
             <div>
               <strong>Buy &amp; Rent</strong>
@@ -56,42 +97,54 @@ export function HeroSection() {
 
         <div className="hero-visual-wrap">
           <div className="hero-orbit-ring" aria-hidden="true" />
-          <div className="hero-halo hero-float">
+          <Link to={current.to} className="hero-halo hero-float" style={{ display: 'block' }}>
             <div className="hero-halo-inner">
               <img
-                src="/images/hero-jewellery.jpg"
-                alt="ZYVO Bridal Gold & Kemp Jewellery Display"
+                key={current.image}
+                src={current.image}
+                alt={current.title}
+                className="hero-slide-img"
               />
             </div>
-          </div>
+          </Link>
+
           <div className="hero-floating-badge hero-badge-float">
             <Sparkles size={18} color="#F3BF4C" />
             <div>
-              <strong>Bridal Rentals &amp; Custom Sets</strong>
-              <div style={{ fontSize: '0.75rem', opacity: 0.85 }}>
-                Neckpiece • Haaram • Bangles • Earrings
+              <strong>{current.title}</strong>
+              <div style={{ fontSize: '0.75rem', opacity: 0.85 }}>{current.subtitle}</div>
+              <div className="hero-slide-dots">
+                {HERO_SLIDES.map((s, idx) => (
+                  <button
+                    key={s.title}
+                    type="button"
+                    aria-label={`Show ${s.title}`}
+                    className={`slide-dot ${idx === slideIdx ? 'active' : ''}`}
+                    onClick={() => setSlideIdx(idx)}
+                  />
+                ))}
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="trust-strip">
+      <div className="trust-strip trust-strip-dark">
         <div className="container trust-grid">
-          <div className="trust-item">
-            <div className="trust-icon"><Diamond size={20} /></div>
+          <div className="trust-item" style={{ color: '#fff' }}>
+            <div className="trust-icon trust-icon-dark"><Diamond size={20} /></div>
             <span>Premium Quality</span>
           </div>
-          <div className="trust-item">
-            <div className="trust-icon"><Flower2 size={20} /></div>
+          <div className="trust-item" style={{ color: '#fff' }}>
+            <div className="trust-icon trust-icon-dark"><Flower2 size={20} /></div>
             <span>Timeless Designs</span>
           </div>
-          <div className="trust-item">
-            <div className="trust-icon"><ShieldCheck size={20} /></div>
+          <div className="trust-item" style={{ color: '#fff' }}>
+            <div className="trust-icon trust-icon-dark"><ShieldCheck size={20} /></div>
             <span>Trusted Brand</span>
           </div>
-          <div className="trust-item">
-            <div className="trust-icon"><Heart size={20} /></div>
+          <div className="trust-item" style={{ color: '#fff' }}>
+            <div className="trust-icon trust-icon-dark"><Heart size={20} /></div>
             <span>For Your Special Moments</span>
           </div>
         </div>

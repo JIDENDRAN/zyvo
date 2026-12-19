@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CalendarHeart, Crown, Lock, Sparkles } from 'lucide-react';
 import { HeroSection } from '../components/HeroSection';
@@ -10,10 +11,51 @@ const ADORN_HIGHLIGHTS = [
   { id: 'bridal-rental-sets', name: 'Bridal Rental Sets', image: '/images/bridal-rental.jpg', note: 'Complete Wedding Suites' }
 ];
 
+const OCCASIONS = [
+  {
+    id: 'muhurtham',
+    label: 'Muhurtham',
+    title: 'Sacred Temple Gold & Kemp Suites',
+    copy: 'Pair a Lakshmi Long Haaram with an Antique Temple Collar and Dome Jhumkas for timeless morning vows.',
+    cta: 'Shop Temple & Haaram',
+    to: '/adorn/haaram',
+    image: '/images/haaram.jpg'
+  },
+  {
+    id: 'reception',
+    label: 'Reception',
+    title: 'Luminous Polki & Pearl Glamour',
+    copy: 'Statement kundan chokers and cascading pearl chandbalis designed to shimmer under evening chandeliers.',
+    cta: 'Shop Neckpieces',
+    to: '/adorn/neckpiece',
+    image: '/images/neckpiece.jpg'
+  },
+  {
+    id: 'sangeet',
+    label: 'Sangeet',
+    title: 'Sculpted Jadau Bangles & Chandbalis',
+    copy: 'Lightweight, dance-ready polki kadas and crescent earrings that catch every spotlight.',
+    cta: 'Shop Bangles & Earrings',
+    to: '/adorn/bangles',
+    image: '/images/bangles.jpg'
+  },
+  {
+    id: 'bridal-suite',
+    label: 'Full Bridal Suite',
+    title: 'Reserve Complete 6-Piece Bridal Sets',
+    copy: 'Rent a curated royal suite for your wedding dates or compose your own with 10% set privilege.',
+    cta: 'Explore Bridal Rentals',
+    to: '/adorn/bridal-rental-sets',
+    image: '/images/bridal-rental.jpg'
+  }
+];
+
 const formatINR = (amount) =>
   new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(amount);
 
 export function HomePage({ allProducts, onAddToBag, onOpenRentalModal }) {
+  const [occasionIdx, setOccasionIdx] = useState(0);
+  const activeOccasion = OCCASIONS[occasionIdx];
   const featured = allProducts.filter((p) => p.featured).slice(0, 3);
 
   return (
@@ -48,6 +90,45 @@ export function HomePage({ allProducts, onAddToBag, onOpenRentalModal }) {
                 <span className="tile-cta">Open Builder <ArrowRight size={14} /></span>
               </div>
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <div className="occasion-showcase">
+            <div className="occasion-tabs">
+              <span className="section-kicker" style={{ color: 'var(--zyvo-gold)' }}>
+                Style by Ceremony
+              </span>
+              <h2 style={{ fontSize: '2.3rem', color: '#fff', marginBottom: 18 }}>
+                Find Your Bridal Moment
+              </h2>
+              <div className="occasion-btn-list">
+                {OCCASIONS.map((occ, idx) => (
+                  <button
+                    key={occ.id}
+                    type="button"
+                    className={`occasion-tab-btn ${idx === occasionIdx ? 'active' : ''}`}
+                    onClick={() => setOccasionIdx(idx)}
+                  >
+                    {occ.label}
+                  </button>
+                ))}
+              </div>
+              <h3 style={{ fontSize: '1.65rem', color: 'var(--zyvo-gold)', marginTop: 22, marginBottom: 8 }}>
+                {activeOccasion.title}
+              </h3>
+              <p style={{ color: 'rgba(255,255,255,0.82)', marginBottom: 22 }}>
+                {activeOccasion.copy}
+              </p>
+              <Link to={activeOccasion.to} className="btn-gold">
+                {activeOccasion.cta} <ArrowRight size={16} />
+              </Link>
+            </div>
+            <div className="occasion-media">
+              <img key={activeOccasion.image} src={activeOccasion.image} alt={activeOccasion.title} />
+            </div>
           </div>
         </div>
       </section>
