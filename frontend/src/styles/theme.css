@@ -4045,3 +4045,43 @@ body {
     font-size: 0.7rem;
   }
 }
+
+/* Final Pastel Lavender Tone & Seamless Card Blend Polish */
+.lavender-header.is-top,
+.lavender-header.is-scrolled {
+  background: rgba(247, 240, 252, 0.96);
+}
+
+.ref-hero-tint {
+  background:
+    linear-gradient(180deg, rgba(188, 158, 220, 0.24) 0%, rgba(214, 194, 236, 0.16) 50%, rgba(184, 150, 218, 0.24) 100%),
+    radial-gradient(ellipse at 50% 50%, rgba(244, 235, 252, 0.34) 0%, transparent 65%);
+}
+
+.ref-hero-bg img {
+  filter: saturate(1.22) hue-rotate(-3deg) brightness(0.97);
+}
+
+.ref-split-card {
+  background: linear-gradient(90deg, #EEE4F6 0%, #EFE6F7 58%, #E9DBF4 100%);
+}
+
+.ref-media-attire img {
+  object-position: 50% 15%;
+  filter: brightness(1.03) saturate(1.05);
+}
+
+.ref-media-adorn img {
+  object-position: 50% 62%;
+  filter: brightness(1.1) contrast(0.95) saturate(0.94);
+}
+
+.ref-media-fade {
+  background: linear-gradient(90deg, rgba(239, 230, 247, 0) 40%, rgba(239, 230, 247, 0.55) 72%, #EFE6F7 98%);
+}
+
+.ref-heart-btn {
+  border: 1.2px solid rgba(64, 42, 88, 0.55);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(4px);
+}

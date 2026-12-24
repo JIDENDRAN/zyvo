@@ -25,14 +25,23 @@ function HangerIcon() {
   );
 }
 
-export function HomePage({ allProducts, loading, onAddToBag }) {
+const FALLBACK_BESTSELLERS = [
+  { id: 'np-01', name: 'Rajwada Ruby Kundan Choker', price: 18500, image: '/images/neckpiece.jpg' },
+  { id: 'er-01', name: 'Meenakshi Royal Dome Jhumkas', price: 6800, image: '/images/earrings.jpg' },
+  { id: 'hr-01', name: 'Mahalakshmi Heritage Long Haaram', price: 26500, image: '/images/haaram.jpg' },
+  { id: 'bg-01', name: 'Padmini Jadau Polki Kadas', price: 11800, image: '/images/bangles.jpg' },
+  { id: 'br-01', name: 'The Maharani Bridal Suite', price: 54000, image: '/images/bridal-rental.jpg' }
+];
+
+export function HomePage({ allProducts, onAddToBag }) {
   const [wishlist, setWishlist] = useState([]);
 
-  // Pick 5 visually distinct items across categories for the Bestsellers row
+  // Pick 5 visually distinct items across categories; fall back to local highlights during API cold-start
   const bestsellers = useMemo(() => {
+    const source = allProducts && allProducts.length > 0 ? allProducts : FALLBACK_BESTSELLERS;
     const seenImages = new Set();
     const unique = [];
-    for (const item of allProducts) {
+    for (const item of source) {
       if (!seenImages.has(item.image)) {
         seenImages.add(item.image);
         unique.push(item);
@@ -40,8 +49,9 @@ export function HomePage({ allProducts, loading, onAddToBag }) {
       if (unique.length === 5) break;
     }
     if (unique.length < 5) {
-      for (const item of allProducts) {
-        if (!unique.some((u) => u.id === item.id)) {
+      for (const item of FALLBACK_BESTSELLERS) {
+        if (!seenImages.has(item.image)) {
+          seenImages.add(item.image);
           unique.push(item);
         }
         if (unique.length === 5) break;
@@ -102,41 +112,33 @@ export function HomePage({ allProducts, loading, onAddToBag }) {
             <span className="ref-heading-line" />
           </div>
 
-          {loading ? (
-            <div className="ref-bestseller-grid">
-              {[0, 1, 2, 3, 4].map((n) => (
-                <div key={n} className="skeleton-card" style={{ height: 220 }} aria-hidden="true" />
-              ))}
-            </div>
-          ) : (
-            <div className="ref-bestseller-grid">
-              {bestsellers.map((item) => {
-                const liked = wishlist.includes(item.id);
-                return (
-                  <article key={item.id} className="ref-bestseller-card">
-                    <Link to={`/product/${item.id}`} className="ref-bestseller-link">
-                      <img src={item.image} alt={item.name} loading="lazy" />
-                    </Link>
-                    <button
-                      type="button"
-                      className={`ref-heart-btn ${liked ? 'liked' : ''}`}
-                      aria-label={`Save ${item.name}`}
-                      onClick={() => toggleWishlist(item.id)}
-                    >
-                      <Heart size={14} strokeWidth={1.7} fill={liked ? '#7D5BA6' : 'none'} />
-                    </button>
-                    <button
-                      type="button"
-                      className="ref-quick-add"
-                      onClick={() => onAddToBag(item, 'buy')}
-                    >
-                      <ShoppingBag size={12} /> {formatINR(item.price)}
-                    </button>
-                  </article>
-                );
-              })}
-            </div>
-          )}
+          <div className="ref-bestseller-grid">
+            {bestsellers.map((item) => {
+              const liked = wishlist.includes(item.id);
+              return (
+                <article key={item.id} className="ref-bestseller-card">
+                  <Link to={`/product/${item.id}`} className="ref-bestseller-link">
+                    <img src={item.image} alt={item.name} loading="lazy" />
+                  </Link>
+                  <button
+                    type="button"
+                    className={`ref-heart-btn ${liked ? 'liked' : ''}`}
+                    aria-label={`Save ${item.name}`}
+                    onClick={() => toggleWishlist(item.id)}
+                  >
+                    <Heart size={14} strokeWidth={1.7} fill={liked ? '#7D5BA6' : 'none'} />
+                  </button>
+                  <button
+                    type="button"
+                    className="ref-quick-add"
+                    onClick={() => onAddToBag(item, 'buy')}
+                  >
+                    <ShoppingBag size={12} /> {formatINR(item.price)}
+                  </button>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
     </div>
