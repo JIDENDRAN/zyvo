@@ -2024,3 +2024,538 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Pastel Lavender Attire & Adorn Theme (Matching Reference) */
+body {
+  background-color: #FAF6FD;
+}
+
+.promo-strip {
+  background: linear-gradient(90deg, #8F6BB5 0%, #A986CD 50%, #8F6BB5 100%);
+  color: #fff;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 8px 16px;
+  letter-spacing: 0.02em;
+}
+
+.lavender-header.is-top,
+.lavender-header.is-scrolled {
+  background: rgba(250, 246, 253, 0.94);
+  border-bottom: 1px solid rgba(125, 91, 166, 0.14);
+}
+
+.brand-lockup-centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.brand-wordmark {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #4A2D6B;
+  letter-spacing: 0.06em;
+  margin-top: 1px;
+}
+
+.brand-subline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.64rem;
+  color: #6B587C;
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+}
+
+.brand-subline .line {
+  width: 14px;
+  height: 1px;
+  background: rgba(107, 88, 124, 0.45);
+}
+
+.nav-links-clean {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.nav-clean-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #2C2830;
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-clean-link:hover,
+.nav-clean-link.active {
+  color: #5A3E7A;
+  border-bottom-color: #5A3E7A;
+}
+
+.nav-dropdown-wrap {
+  position: relative;
+}
+
+.nav-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 190px;
+  background: #fff;
+  border: 1px solid rgba(107, 88, 124, 0.16);
+  border-radius: 14px;
+  padding: 8px;
+  box-shadow: 0 18px 40px rgba(44, 40, 48, 0.12);
+  display: flex;
+  flex-direction: column;
+  z-index: 60;
+}
+
+.nav-dropdown a {
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-size: 0.88rem;
+  color: #2C2830;
+}
+
+.nav-dropdown a:hover {
+  background: #F4ECFA;
+  color: #5A3E7A;
+}
+
+.icon-btn-clean {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #2C2830;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.icon-btn-clean:hover {
+  background: rgba(125, 91, 166, 0.12);
+  color: #5A3E7A;
+}
+
+.bag-badge-purple {
+  position: absolute;
+  top: 2px;
+  right: 1px;
+  min-width: 17px;
+  height: 17px;
+  border-radius: 999px;
+  background: #7D5BA6;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+/* Pastel Lavender Silk Hero */
+.lavender-hero {
+  position: relative;
+  min-height: 360px;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.72) 0%, rgba(235, 223, 246, 0.85) 55%, #D7C2EA 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 54px 0;
+  border-bottom: 1px solid rgba(125, 91, 166, 0.14);
+}
+
+.lavender-silk-waves {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(125deg, rgba(169, 134, 205, 0.24) 0%, transparent 45%, rgba(169, 134, 205, 0.28) 100%);
+  pointer-events: none;
+}
+
+.lavender-gift-box {
+  position: absolute;
+  left: -30px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-10deg);
+  width: 240px;
+  height: 220px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #D5BFE8 0%, #B89AD4 100%);
+  box-shadow: 18px 24px 45px rgba(74, 45, 107, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.gift-box-ribbon {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: linear-gradient(135deg, transparent 42%, rgba(247, 232, 212, 0.55) 48%, transparent 54%);
+  pointer-events: none;
+}
+
+.gift-box-brand {
+  text-align: center;
+}
+
+.lavender-floral-right {
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  overflow: hidden;
+  opacity: 0.34;
+  filter: saturate(0.9) blur(0.4px);
+  pointer-events: none;
+}
+
+.lavender-floral-right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lavender-hero-center {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lavender-hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 5.5vw, 4.4rem);
+  font-weight: 600;
+  color: #4A2D6B;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  margin-top: 6px;
+}
+
+.lavender-hero-subrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.96rem;
+  color: #5A3E7A;
+  letter-spacing: 0.08em;
+  margin: 8px 0 10px;
+}
+
+.subrow-line {
+  width: 44px;
+  height: 1px;
+  background: rgba(90, 62, 122, 0.45);
+}
+
+.lavender-hero-tagline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.55rem;
+  color: #3D2854;
+  margin-bottom: 22px;
+}
+
+.btn-lavender-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #8B69B4 0%, #6E4E96 100%);
+  color: #fff;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  box-shadow: 0 10px 22px rgba(110, 78, 150, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-lavender-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(110, 78, 150, 0.34);
+}
+
+.btn-lavender-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: transparent;
+  color: #5A3E7A;
+  border: 1px solid rgba(110, 78, 150, 0.45);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.btn-sm-pill {
+  padding: 10px 20px;
+  font-size: 0.86rem;
+}
+
+.btn-xs-pill {
+  padding: 7px 14px;
+  font-size: 0.78rem;
+}
+
+/* Split Feature Cards */
+.split-cards-section {
+  padding: 30px 0 18px;
+}
+
+.split-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.split-feature-card {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  background: linear-gradient(135deg, #F8F3FC 0%, #EDE2F7 100%);
+  border: 1px solid rgba(125, 91, 166, 0.16);
+  border-radius: 22px;
+  overflow: hidden;
+  min-height: 250px;
+  box-shadow: 0 14px 34px rgba(74, 45, 107, 0.08);
+}
+
+.split-feature-media {
+  height: 100%;
+  min-height: 240px;
+  overflow: hidden;
+}
+
+.split-feature-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.split-feature-body {
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.split-feature-body h2 {
+  font-size: 2rem;
+  color: #3D2854;
+}
+
+.split-feature-body p {
+  font-size: 0.84rem;
+  color: #5A5363;
+  margin-bottom: 6px;
+}
+
+.coming-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: rgba(243, 191, 76, 0.25);
+  color: #7A5404;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+/* Lined Bestsellers Heading & 5-Card Grid */
+.lined-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-bottom: 28px;
+}
+
+.lined-heading h2 {
+  font-size: 2.3rem;
+  color: #3D2854;
+}
+
+.heading-line {
+  flex: 1;
+  max-width: 240px;
+  height: 1px;
+  background: rgba(90, 62, 122, 0.25);
+}
+
+.bestseller-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+}
+
+.bestseller-card {
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(125, 91, 166, 0.14);
+  box-shadow: 0 10px 26px rgba(44, 40, 48, 0.06);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.bestseller-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgba(74, 45, 107, 0.12);
+}
+
+.bestseller-media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: #F4ECFA;
+  overflow: hidden;
+}
+
+.bestseller-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.wishlist-heart {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  color: #5A3E7A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.bestseller-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.bestseller-cat {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7D5BA6;
+  font-weight: 700;
+}
+
+.bestseller-body h3 {
+  font-size: 1.05rem;
+  color: #2C2830;
+  margin: 4px 0 6px;
+  line-height: 1.25;
+  flex: 1;
+}
+
+.bestseller-price {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: #3D2854;
+  margin-bottom: 10px;
+}
+
+.bestseller-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.lavender-studio-banner {
+  background: linear-gradient(135deg, #F3EAF9 0%, #E5D4F3 100%);
+  border: 1px solid rgba(125, 91, 166, 0.22);
+  border-radius: 24px;
+  padding: 34px 38px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.studio-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #5A3E7A;
+}
+
+.lavender-studio-banner h2 {
+  font-size: 2rem;
+  color: #3D2854;
+  margin: 6px 0;
+}
+
+.lavender-studio-banner p {
+  color: #5A5363;
+  max-width: 560px;
+}
+
+@media (max-width: 1100px) {
+  .bestseller-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 980px) {
+  .nav-links-clean {
+    display: none;
+  }
+  .split-cards-grid,
+  .split-feature-card {
+    grid-template-columns: 1fr;
+  }
+  .lavender-gift-box,
+  .lavender-floral-right {
+    opacity: 0.22;
+  }
+}
+
+@media (max-width: 640px) {
+  .bestseller-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

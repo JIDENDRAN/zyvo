@@ -1,26 +1,53 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, Search, Shield, ShoppingBag, Sparkles, X } from 'lucide-react';
+import { ChevronDown, Heart, Menu, Search, Shield, ShoppingBag, Sparkles, User, X } from 'lucide-react';
 
-const NAV_ITEMS = [
-  { to: '/', label: 'Home', end: true },
-  { to: '/adorn', label: 'Adorn', icon: Sparkles },
-  { to: '/my-bridal-set', label: 'My Bridal Set' },
-  { to: '/attire', label: 'Attire', badge: 'Soon' },
-  { to: '/about', label: 'About' },
-  { to: '/contact', label: 'Contact' },
-  { to: '/admin', label: 'Admin', icon: Shield }
-];
+function LotusMark() {
+  return (
+    <svg width="26" height="18" viewBox="0 0 36 24" fill="none" aria-hidden="true">
+      <path
+        d="M18 2C15.5 7 15.5 13 18 18C20.5 13 20.5 7 18 2Z"
+        stroke="#5A3E7A"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M18 18C12.5 15 9 10 10.5 5C14 6.5 16.5 11.5 18 18Z"
+        stroke="#5A3E7A"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M18 18C23.5 15 27 10 25.5 5C22 6.5 19.5 11.5 18 18Z"
+        stroke="#5A3E7A"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M18 19C10.5 19 5.5 15.5 4 10.5C8.5 11 13.5 14 18 19Z"
+        stroke="#5A3E7A"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M18 19C25.5 19 30.5 15.5 32 10.5C27.5 11 22.5 14 18 19Z"
+        stroke="#5A3E7A"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
-export function Header({ bagCount, onOpenBag }) {
+export function Header({ bagCount, wishlistCount = 0, onOpenBag }) {
   const navigate = useNavigate();
-  const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [adornMenuOpen, setAdornMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -30,93 +57,112 @@ export function Header({ bagCount, onOpenBag }) {
 
   return (
     <>
-      <header className={`zyvo-header ${scrolled ? 'is-scrolled' : 'is-top'}`}>
+      <div className="promo-strip">
+        ✨ Launch Offer : Flat 10% Off on Your First Order &nbsp;|&nbsp; Use Code: <strong>ZYVO10</strong> ✨
+      </div>
+
+      <header className={`zyvo-header lavender-header ${scrolled ? 'is-scrolled' : 'is-top'}`}>
         <div className="container zyvo-header-inner">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <motion.button
-              whileTap={{ scale: 0.92 }}
-              whileHover={{ scale: 1.05 }}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <button
               type="button"
-              className="icon-btn"
+              className="icon-btn-clean mobile-menu-btn"
               aria-label="Open navigation sidebar"
               onClick={() => setSidebarOpen(true)}
               title="Menu"
             >
-              <Menu size={19} />
-            </motion.button>
+              <Menu size={20} />
+            </button>
 
-            <Link to="/" className="brand-lockup">
-              <div className="brand-logo-frame">
-                <img src="/images/zyvo-logo.jpg" alt="ZYVO Monogram" />
-              </div>
-              <div>
-                <div className="brand-title">ZYVO</div>
-                <div className="brand-tagline">Where Elegance Meets Tradition.</div>
+            <Link to="/" className="brand-lockup-centered">
+              <LotusMark />
+              <div className="brand-wordmark">ZYVO</div>
+              <div className="brand-subline">
+                <span className="line" />
+                <span>Attire &amp; Adorn</span>
+                <span className="line" />
               </div>
             </Link>
           </div>
 
-          <nav className="nav-links" aria-label="Primary Navigation">
-            {NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              const isActive = item.end
-                ? location.pathname === item.to
-                : location.pathname.startsWith(item.to);
+          <nav className="nav-links-clean" aria-label="Primary Navigation">
+            <NavLink to="/" end className="nav-clean-link">Home</NavLink>
+            <NavLink to="/attire" className="nav-clean-link">
+              Attire <ChevronDown size={13} />
+            </NavLink>
 
-              return (
-                <NavLink key={item.to} to={item.to} end={item.end} className="nav-link">
-                  {isActive && (
-                    <motion.span
-                      layoutId="zyvo-nav-pill"
-                      className="nav-active-pill"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    />
-                  )}
-                  <span className="nav-link-content">
-                    {Icon && <Icon size={14} />}
-                    {item.label}
-                    {item.badge && <span className="soon-pill">{item.badge}</span>}
-                  </span>
-                </NavLink>
-              );
-            })}
+            <div
+              className="nav-dropdown-wrap"
+              onMouseEnter={() => setAdornMenuOpen(true)}
+              onMouseLeave={() => setAdornMenuOpen(false)}
+            >
+              <NavLink to="/adorn" className="nav-clean-link">
+                Adorn <ChevronDown size={13} />
+              </NavLink>
+              <AnimatePresence>
+                {adornMenuOpen && (
+                  <motion.div
+                    className="nav-dropdown"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 6 }}
+                    transition={{ duration: 0.18 }}
+                  >
+                    <Link to="/adorn/neckpiece" onClick={() => setAdornMenuOpen(false)}>Neckpiece</Link>
+                    <Link to="/adorn/haaram" onClick={() => setAdornMenuOpen(false)}>Haaram</Link>
+                    <Link to="/adorn/bangles" onClick={() => setAdornMenuOpen(false)}>Bangles</Link>
+                    <Link to="/adorn/earrings" onClick={() => setAdornMenuOpen(false)}>Earrings</Link>
+                    <Link to="/adorn/bridal-rental-sets" onClick={() => setAdornMenuOpen(false)}>Bridal Rental Sets</Link>
+                    <Link to="/my-bridal-set" onClick={() => setAdornMenuOpen(false)}>My Bridal Set</Link>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            <NavLink to="/my-bridal-set" className="nav-clean-link">My Bridal Set</NavLink>
+            <NavLink to="/adorn" className="nav-clean-link">Bestsellers</NavLink>
+            <NavLink to="/about" className="nav-clean-link">About Us</NavLink>
           </nav>
 
           <div className="header-actions">
-            <motion.button
-              whileTap={{ scale: 0.92 }}
-              whileHover={{ scale: 1.06 }}
+            <button
               type="button"
-              className="icon-btn"
-              aria-label="Browse Adorn collections"
+              className="icon-btn-clean"
+              aria-label="Search collections"
               onClick={() => navigate('/adorn')}
-              title="Browse Adorn Jewellery"
+              title="Search Jewellery"
             >
-              <Search size={18} />
-            </motion.button>
-            <motion.button
-              whileTap={{ scale: 0.92 }}
-              whileHover={{ scale: 1.06 }}
+              <Search size={19} />
+            </button>
+            <button
               type="button"
-              className="icon-btn"
+              className="icon-btn-clean"
+              aria-label="Admin Portal"
+              onClick={() => navigate('/admin')}
+              title="Studio Admin Portal"
+            >
+              <User size={19} />
+            </button>
+            <button
+              type="button"
+              className="icon-btn-clean"
+              aria-label="Wishlist"
+              onClick={() => navigate('/adorn')}
+              title="Saved Favourites"
+            >
+              <Heart size={19} />
+              {wishlistCount > 0 && <span className="bag-badge-purple">{wishlistCount}</span>}
+            </button>
+            <button
+              type="button"
+              className="icon-btn-clean"
               aria-label="Open shopping bag"
               onClick={onOpenBag}
               title="Your ZYVO Bag"
             >
-              <ShoppingBag size={18} />
-              <AnimatePresence>
-                {bagCount > 0 && (
-                  <motion.span
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    exit={{ scale: 0 }}
-                    className="bag-badge"
-                  >
-                    {bagCount}
-                  </motion.span>
-                )}
-              </AnimatePresence>
-            </motion.button>
+              <ShoppingBag size={19} />
+              <span className="bag-badge-purple">{bagCount}</span>
+            </button>
           </div>
         </div>
       </header>
@@ -148,7 +194,7 @@ export function Header({ bagCount, onOpenBag }) {
                   <div>
                     <div className="brand-title" style={{ color: '#fff', fontSize: '1.35rem' }}>ZYVO</div>
                     <div className="brand-tagline" style={{ color: 'var(--zyvo-gold)' }}>
-                      Where Elegance Meets Tradition
+                      Attire &amp; Adorn
                     </div>
                   </div>
                 </div>
@@ -189,8 +235,8 @@ export function Header({ bagCount, onOpenBag }) {
 
               <div className="sidebar-section">
                 <div className="sidebar-label">Maison &amp; Studio</div>
-                <NavLink to="/about" className="sidebar-link" onClick={closeSidebar}>Our Story</NavLink>
-                <NavLink to="/contact" className="sidebar-link" onClick={closeSidebar}>Private Consultation</NavLink>
+                <NavLink to="/about" className="sidebar-link" onClick={closeSidebar}>About Us</NavLink>
+                <NavLink to="/contact" className="sidebar-link" onClick={closeSidebar}>Contact Concierge</NavLink>
                 <NavLink to="/admin" className="sidebar-link" onClick={closeSidebar}>
                   <Shield size={15} color="#F3BF4C" /> Admin Portal
                 </NavLink>
