@@ -18,12 +18,12 @@ export function HomePage({ allProducts, loading, onAddToBag }) {
     <>
       <HeroSection />
 
-      {/* Two Split Feature Cards: Attire & Adorn (1:1 with reference) */}
+      {/* Two Split Feature Cards: Attire (silk fabric only, no woman photo) & Adorn */}
       <section className="split-cards-section">
         <div className="container split-cards-grid">
           <div className="split-feature-card">
             <div className="split-feature-media">
-              <img src="/images/attire-portrait.jpg" alt="ZYVO Attire — Sarees, Kurtis, Sets, Ethnic Wear" />
+              <img src="/images/attire-coming-soon.jpg" alt="ZYVO Attire — Heritage Banarasi Silk" />
             </div>
             <div className="split-feature-body">
               <Shirt size={30} strokeWidth={1.4} color="#5A3E7A" />
@@ -42,7 +42,7 @@ export function HomePage({ allProducts, loading, onAddToBag }) {
             <div className="split-feature-body">
               <Diamond size={30} strokeWidth={1.4} color="#5A3E7A" />
               <h2>Adorn</h2>
-              <p>Necklaces | Earrings | Bangles | Rings | Silver Essentials</p>
+              <p>Neckpiece | Haaram | Bangles | Earrings | Bridal Sets</p>
               <Link to="/adorn" className="btn-lavender-pill btn-sm-pill">
                 Explore Adorn <ArrowRight size={14} />
               </Link>
@@ -51,7 +51,7 @@ export function HomePage({ allProducts, loading, onAddToBag }) {
         </div>
       </section>
 
-      {/* Bestsellers 5-Column Strip (1:1 with reference) */}
+      {/* Bestsellers 5-Column Strip */}
       <section className="section" style={{ paddingTop: 22, paddingBottom: 48 }}>
         <div className="container">
           <div className="lined-heading">
@@ -73,7 +73,9 @@ export function HomePage({ allProducts, loading, onAddToBag }) {
                 return (
                   <article key={item.id} className="bestseller-card">
                     <div className="bestseller-media">
-                      <img src={item.image} alt={item.name} loading="lazy" />
+                      <Link to={`/product/${item.id}`} style={{ display: 'block', height: '100%' }}>
+                        <img src={item.image} alt={item.name} loading="lazy" />
+                      </Link>
                       <button
                         type="button"
                         className={`wishlist-heart ${liked ? 'liked' : ''}`}

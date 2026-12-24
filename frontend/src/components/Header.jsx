@@ -156,9 +156,9 @@ export function Header({ bagCount, wishlistCount = 0, onOpenBag }) {
             <button
               type="button"
               className="icon-btn-clean"
-              aria-label="Open shopping bag"
-              onClick={onOpenBag}
-              title="Your ZYVO Bag"
+              aria-label="Open shopping cart"
+              onClick={() => navigate('/cart')}
+              title="Your ZYVO Cart"
             >
               <ShoppingBag size={19} />
               <span className="bag-badge-purple">{bagCount}</span>
