@@ -119,7 +119,7 @@ export function Header({ bagCount, wishlistCount = 0, onOpenBag }) {
               </AnimatePresence>
             </div>
 
-            <NavLink to="/my-bridal-set" className="nav-clean-link">My Bridal Set</NavLink>
+            <NavLink to="/adorn/bridal-rental-sets" className="nav-clean-link">New Arrivals</NavLink>
             <NavLink to="/adorn" className="nav-clean-link">Bestsellers</NavLink>
             <NavLink to="/about" className="nav-clean-link">About Us</NavLink>
           </nav>

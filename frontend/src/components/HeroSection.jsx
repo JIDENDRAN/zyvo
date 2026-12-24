@@ -6,35 +6,16 @@ import { MagneticWrap } from './MotionPrimitives';
 export function HeroSection() {
   return (
     <section id="home" className="lavender-hero">
-      <div className="lavender-silk-waves" aria-hidden="true" />
-
-      <motion.div
-        className="lavender-gift-box"
-        aria-hidden="true"
-        initial={{ opacity: 0, x: -30, rotate: -14 }}
-        animate={{ opacity: 1, x: 0, rotate: -10 }}
-        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <div className="gift-box-ribbon" />
-        <div className="gift-box-brand">
-          <div style={{ fontFamily: 'var(--font-serif)', fontSize: '1.65rem', fontWeight: 700, color: '#5A3E7A', letterSpacing: '0.1em' }}>
-            ZYVO
-          </div>
-          <div style={{ fontSize: '0.62rem', letterSpacing: '0.14em', color: '#6B587C', textTransform: 'uppercase' }}>
-            Attire &amp; Adorn
-          </div>
-        </div>
-      </motion.div>
-
-      <div className="lavender-floral-right" aria-hidden="true">
-        <img src="/images/hero-jewellery.jpg" alt="" />
+      <div className="lavender-hero-bg">
+        <img src="/images/hero-lavender-banner.jpg" alt="" aria-hidden="true" />
+        <div className="lavender-hero-scrim" />
       </div>
 
       <motion.div
         className="container lavender-hero-center"
-        initial={{ opacity: 0, y: 18 }}
+        initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       >
         <svg className="hero-lotus" width="54" height="34" viewBox="0 0 36 24" fill="none" aria-hidden="true">
           <path d="M18 2C15.5 7 15.5 13 18 18C20.5 13 20.5 7 18 2Z" stroke="#5A3E7A" strokeWidth="1.4" strokeLinejoin="round" />
