@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Heart } from 'lucide-react';
+import { ArrowRight, Diamond, Heart, Shirt, ShoppingBag } from 'lucide-react';
 import { HeroSection } from '../components/HeroSection';
 
 const formatINR = (amount) =>
@@ -8,7 +8,7 @@ const formatINR = (amount) =>
 
 export function HomePage({ allProducts, loading, onAddToBag }) {
   const [wishlist, setWishlist] = useState([]);
-  const bestsellers = allProducts.slice(0, 4);
+  const bestsellers = allProducts.slice(0, 5);
 
   const toggleWishlist = (id) => {
     setWishlist((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -18,7 +18,41 @@ export function HomePage({ allProducts, loading, onAddToBag }) {
     <>
       <HeroSection />
 
-      <section className="section" style={{ paddingTop: 34, paddingBottom: 48 }}>
+      {/* Two Split Feature Cards: Attire & Adorn */}
+      <section className="split-cards-section">
+        <div className="container split-cards-grid">
+          <div className="split-feature-card">
+            <div className="split-feature-media">
+              <img src="/images/attire-portrait.jpg" alt="ZYVO Attire — Sarees, Kurtis, Sets, Ethnic Wear" />
+            </div>
+            <div className="split-feature-body">
+              <Shirt size={30} strokeWidth={1.4} color="#5A3E7A" />
+              <h2>Attire</h2>
+              <p>Sarees | Kurtis | Sets | Ethnic Wear</p>
+              <Link to="/attire" className="btn-lavender-pill btn-sm-pill">
+                Explore Attire <ArrowRight size={14} />
+              </Link>
+            </div>
+          </div>
+
+          <div className="split-feature-card">
+            <div className="split-feature-media">
+              <img src="/images/neckpiece.jpg" alt="ZYVO Adorn — Necklaces, Earrings, Bangles, Rings" />
+            </div>
+            <div className="split-feature-body">
+              <Diamond size={30} strokeWidth={1.4} color="#5A3E7A" />
+              <h2>Adorn</h2>
+              <p>Necklaces | Earrings | Bangles | Rings | Silver Essentials</p>
+              <Link to="/adorn" className="btn-lavender-pill btn-sm-pill">
+                Explore Adorn <ArrowRight size={14} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Bestsellers 5-Column Strip */}
+      <section className="section" style={{ paddingTop: 22, paddingBottom: 48 }}>
         <div className="container">
           <div className="lined-heading">
             <span className="heading-line" />
@@ -27,19 +61,18 @@ export function HomePage({ allProducts, loading, onAddToBag }) {
           </div>
 
           {loading ? (
-            <div className="four-col-grid">
-              {[0, 1, 2, 3].map((n) => (
-                <div key={n} className="skeleton-card" style={{ height: 320 }} aria-hidden="true" />
+            <div className="bestseller-grid">
+              {[0, 1, 2, 3, 4].map((n) => (
+                <div key={n} className="skeleton-card" style={{ height: 260 }} aria-hidden="true" />
               ))}
             </div>
           ) : (
-            <div className="four-col-grid">
+            <div className="bestseller-grid">
               {bestsellers.map((item) => {
                 const liked = wishlist.includes(item.id);
-                const mrp = Math.round(item.price * 1.15);
                 return (
-                  <article key={item.id} className="clean-product-card">
-                    <div className="clean-product-media">
+                  <article key={item.id} className="bestseller-card">
+                    <div className="bestseller-media">
                       <Link to={`/product/${item.id}`} style={{ display: 'block', height: '100%' }}>
                         <img src={item.image} alt={item.name} loading="lazy" />
                       </Link>
@@ -51,22 +84,12 @@ export function HomePage({ allProducts, loading, onAddToBag }) {
                       >
                         <Heart size={15} fill={liked ? '#7D5BA6' : 'none'} />
                       </button>
-                    </div>
-                    <div className="clean-product-body">
-                      <Link to={`/product/${item.id}`}>
-                        <h3>{item.name}</h3>
-                      </Link>
-                      <div className="clean-price-row">
-                        <strong>{formatINR(item.price)}</strong>
-                        <span className="mrp-strike">{formatINR(mrp)}</span>
-                      </div>
                       <button
                         type="button"
-                        className="btn-lavender-pill btn-xs-pill"
-                        style={{ width: '100%' }}
+                        className="bestseller-quick-add"
                         onClick={() => onAddToBag(item, 'buy')}
                       >
-                        Add to Cart
+                        <ShoppingBag size={13} /> {formatINR(item.price)}
                       </button>
                     </div>
                   </article>
@@ -74,12 +97,6 @@ export function HomePage({ allProducts, loading, onAddToBag }) {
               })}
             </div>
           )}
-
-          <div style={{ textAlign: 'center', marginTop: 30 }}>
-            <Link to="/adorn" className="btn-lavender-outline btn-sm-pill">
-              Explore All Collections <ArrowRight size={14} />
-            </Link>
-          </div>
         </div>
       </section>
     </>
