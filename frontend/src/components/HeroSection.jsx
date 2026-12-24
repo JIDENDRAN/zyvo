@@ -1,82 +1,72 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Diamond, Headphones, ShieldCheck, Truck } from 'lucide-react';
-import { MagneticWrap } from './MotionPrimitives';
+import { ArrowRight, Sparkles } from 'lucide-react';
 
 export function HeroSection() {
   return (
-    <section id="home" className="lavender-hero-split">
-      <div className="lavender-hero-bg">
-        <img src="/images/hero-lavender-banner.jpg" alt="" aria-hidden="true" />
-        <div className="lavender-hero-scrim" />
-      </div>
-
-      <div className="container lavender-hero-split-grid">
+    <section id="home" className="editorial-hero">
+      <div className="container editorial-hero-grid">
         <motion.div
-          className="lavender-hero-left"
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="editorial-hero-copy"
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
-          <svg className="hero-lotus" width="54" height="34" viewBox="0 0 36 24" fill="none" aria-hidden="true">
-            <path d="M18 2C15.5 7 15.5 13 18 18C20.5 13 20.5 7 18 2Z" stroke="#5A3E7A" strokeWidth="1.4" strokeLinejoin="round" />
-            <path d="M18 18C12.5 15 9 10 10.5 5C14 6.5 16.5 11.5 18 18Z" stroke="#5A3E7A" strokeWidth="1.4" strokeLinejoin="round" />
-            <path d="M18 18C23.5 15 27 10 25.5 5C22 6.5 19.5 11.5 18 18Z" stroke="#5A3E7A" strokeWidth="1.4" strokeLinejoin="round" />
-            <path d="M18 19C10.5 19 5.5 15.5 4 10.5C8.5 11 13.5 14 18 19Z" stroke="#5A3E7A" strokeWidth="1.3" strokeLinejoin="round" />
-            <path d="M18 19C25.5 19 30.5 15.5 32 10.5C27.5 11 22.5 14 18 19Z" stroke="#5A3E7A" strokeWidth="1.3" strokeLinejoin="round" />
-          </svg>
-
-          <h1 className="lavender-hero-title">ZYVO</h1>
-
-          <div className="lavender-hero-subrow">
-            <span className="subrow-line" />
-            <span>Attire &amp; Adorn</span>
-            <span className="subrow-line" />
+          <div className="editorial-index">
+            <span>01 / ADORN</span>
+            <span>•</span>
+            <span>02 / BRIDAL RENTALS</span>
+            <span>•</span>
+            <span>03 / MY BRIDAL SET</span>
           </div>
 
-          <p className="lavender-hero-tagline">Elegance in Every Drape &amp; Design</p>
-          <p className="lavender-hero-copy">
-            Discover timeless jewellery and ethnic wear crafted with love.
+          <h1 className="editorial-headline">
+            Jewellery That <span>Speaks Your Story</span>
+          </h1>
+
+          <p className="editorial-lead">
+            Where Elegance Meets Tradition. Thoughtfully curated Neckpieces, Haarams,
+            Bangles, Earrings, and royal Bridal Rental Sets crafted for unforgettable
+            celebrations.
           </p>
 
-          <MagneticWrap>
+          <div className="editorial-cta-group">
             <Link to="/adorn" className="btn-lavender-pill">
-              Shop Now <ArrowRight size={16} />
+              Explore Collections <ArrowRight size={16} />
             </Link>
-          </MagneticWrap>
+            <Link to="/my-bridal-set" className="btn-editorial-ghost">
+              <Sparkles size={15} color="#7D5BA6" /> Build My Bridal Set
+            </Link>
+          </div>
+
+          <div className="editorial-atelier-note">
+            <strong>ZYVO Attire</strong> — Heritage silks &amp; bridal drapes opening soon.{' '}
+            <Link to="/attire">Join waitlist →</Link>
+          </div>
         </motion.div>
 
         <motion.div
-          className="lavender-hero-right"
-          initial={{ opacity: 0, scale: 0.96 }}
+          className="editorial-mosaic"
+          initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="lavender-hero-arch">
-            <img src="/images/hero-jewellery.jpg" alt="ZYVO Signature Bridal Jewellery" />
+          <Link to="/adorn/bridal-rental-sets" className="mosaic-tall">
+            <img src="/images/hero-jewellery.jpg" alt="ZYVO Bridal Rental Suite" />
+            <span className="mosaic-chip">Bridal Rental Suites</span>
+          </Link>
+
+          <div className="mosaic-stack">
+            <Link to="/adorn/neckpiece" className="mosaic-small">
+              <img src="/images/neckpiece.jpg" alt="ZYVO Kundan Neckpieces" />
+              <span className="mosaic-chip">Neckpieces</span>
+            </Link>
+            <Link to="/adorn/earrings" className="mosaic-small">
+              <img src="/images/earrings.jpg" alt="ZYVO Gold Jhumka Earrings" />
+              <span className="mosaic-chip">Jhumkas &amp; Chandbalis</span>
+            </Link>
           </div>
         </motion.div>
-      </div>
-
-      <div className="lavender-trust-strip">
-        <div className="container lavender-trust-grid">
-          <div className="lavender-trust-item">
-            <Diamond size={19} strokeWidth={1.6} color="#5A3E7A" />
-            <span>Premium Quality</span>
-          </div>
-          <div className="lavender-trust-item">
-            <Truck size={19} strokeWidth={1.6} color="#5A3E7A" />
-            <span>Free Shipping</span>
-          </div>
-          <div className="lavender-trust-item">
-            <ShieldCheck size={19} strokeWidth={1.6} color="#5A3E7A" />
-            <span>Secure Payments</span>
-          </div>
-          <div className="lavender-trust-item">
-            <Headphones size={19} strokeWidth={1.6} color="#5A3E7A" />
-            <span>24/7 Support</span>
-          </div>
-        </div>
       </div>
     </section>
   );

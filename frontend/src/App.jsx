@@ -39,6 +39,7 @@ function AnimatedRoutes({
                 allProducts={allProducts}
                 loading={loading}
                 onAddToBag={onAddToBag}
+                onOpenRentalModal={onOpenRentalModal}
               />
             </PageTransition>
           }
